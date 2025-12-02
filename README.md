@@ -13,7 +13,7 @@ $connection = $managerRegistry->getConnection();
 $mapper = new ESQLMapper($autoMapper, $managerRegistry);
 $esql = new ESQL($managerRegistry, $mapper);
 $car = $esql(Car::class);
-$model = $car(Model::class);
+$model = $esql(Model::class);
 
 $query = <<<SQL
 SELECT {$car->columns()}, {$model->columns()} FROM {$car->table()}
